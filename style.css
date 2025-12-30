@@ -1,0 +1,117 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #0f0c29;
+}
+
+
+.background-animate {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Calculator Style */
+.calculator {
+    /* background: rgba(255, 255, 255, 0.1); */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 360px;
+    background-color: black;
+}
+
+#display {
+    width: 100%;
+    height: 70px;
+    font-size: 36px;
+    text-align: right;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border-radius: 10px;
+    outline: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+button {
+    height: 65px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 22px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.btn-operator {
+    background: rgba(255, 159, 10, 0.2);
+    color: #ff9f0a;
+}
+
+.btn-equal {
+    background: #ff9f0a;
+    grid-row: span 2;
+    height: 100%;
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+.btn-clear, .btn-special {
+    background: rgba(255, 69, 58, 0.2);
+    color: #ff453a;
+}
+
+
+@media (max-width: 400px) {
+    .calculator {
+        width: 95%;
+        padding: 15px;
+    }
+    button {
+        height: 55px;
+    }
+}
